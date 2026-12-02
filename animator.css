@@ -1,0 +1,668 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Stage (right column) ───────────────────────────────────────────────── */
+
+/* The drawings menu above the animation and the sliders below it. Only the
+   animation area grows, so the bars keep their height at any window size. */
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a14;
+}
+
+.stage-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #1a1a3e;
+}
+.stage-top { border-bottom: 1px solid #3a3a5e; gap: 10px; }
+.stage-bottom { border-top: 1px solid #3a3a5e; }
+
+/* Small uppercase captions for the menu and sliders, like the reference
+   panel's group titles. */
+.control-label {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* The drawings menu, in the code panel's title face. */
+.drawing-select {
+  min-width: 180px;
+  max-width: 100%;
+  padding: 4px 8px;
+  background: #2a2a4a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.drawing-select:hover { background: #3a3a5e; border-color: #6a6aaa; }
+.drawing-select option { background: #1a1a2e; color: #d4c5a0; }
+
+/* One focus ring for every control on the stage, shown for keyboard focus. */
+.drawing-select:focus-visible,
+.slider-input:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid #89ddff;
+  outline-offset: 2px;
+}
+
+/* A label, the range input, and its current value, on one line. */
+.slider {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider .control-label { width: 44px; }
+.slider-input {
+  flex: 1;
+  min-width: 80px;
+  accent-color: #d4c5a0;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 120ms ease-out;
+}
+.slider-input:hover,
+.slider-input:focus-visible { opacity: 1; }
+.slider-value {
+  min-width: 44px;
+  text-align: right;
+  color: #f78c6c;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Animation area ─────────────────────────────────────────────────────── */
+
+/* The size container for the canvas; it holds only the canvas and overlays. */
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+/* Why the code doesn't run, over the bottom of the canvas, which keeps
+   showing the last drawing that ran. */
+.error-banner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  max-height: 40%;
+  overflow: auto;
+  padding: 10px 14px;
+  background: rgba(42, 16, 26, 0.94);
+  border: 1px solid #7a3a4a;
+  border-left: 3px solid #f78c6c;
+  border-radius: 4px;
+  color: #f2c4b0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ── The ball-drop game ─────────────────────────────────────────────────── */
+
+/* The game's "neon arcade" accents: cyan for focus and live state, lime for
+   success, coral for the main action and misses. Contrast ratios (WCAG) for
+   each text colour on its background are noted beside the rule. */
+
+/* Text buttons: "Play levels", "Back to drawings", Drop, Reset, and the
+   result banner's action. Same surface as .icon-btn and the drawings menu.
+   Cream on #2a2a4a is 9.7:1; on the hover surface #3a3a5e, 7.6:1. */
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  background: #2a2a4a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out,
+    color 120ms ease-out, box-shadow 120ms ease-out, transform 80ms ease-out;
+}
+.game-btn:hover {
+  background: #3a3a5e;
+  border-color: #7a7ac0;
+  box-shadow: 0 0 0 1px rgba(138, 138, 202, 0.25), 0 0 10px rgba(138, 138, 202, 0.25);
+}
+.game-btn:active {
+  transform: translateY(1px);
+  background: #24243f;
+  box-shadow: none;
+}
+/* Disabled: a flatter, darker surface with dashed edge, but the label stays
+   legible (#a09a8a on #1e1e36 is 5.8:1). */
+.game-btn:disabled,
+.game-btn:disabled:hover,
+.game-btn:disabled:active {
+  cursor: not-allowed;
+  background: #1e1e36;
+  border-color: #3a3a62;
+  border-style: dashed;
+  color: #a09a8a;
+  box-shadow: none;
+  transform: none;
+}
+/* The main action: Drop, Next level, Try again. Dark text on coral is 7.9:1;
+   on the hover coral, 9.8:1. */
+.game-btn.primary {
+  background: #f78c6c;
+  border-color: #f78c6c;
+  color: #1a1010;
+  font-weight: 600;
+}
+.game-btn.primary:hover {
+  background: #ffa588;
+  border-color: #ffa588;
+  box-shadow: 0 0 0 1px rgba(247, 140, 108, 0.35), 0 0 14px rgba(247, 140, 108, 0.45);
+}
+.game-btn.primary:active { background: #e07a5c; border-color: #e07a5c; box-shadow: none; }
+/* #c0aca4 on #3a2a2e is 6.2:1. */
+.game-btn.primary:disabled,
+.game-btn.primary:disabled:hover,
+.game-btn.primary:disabled:active {
+  background: #3a2a2e;
+  border-color: #6a4a4e;
+  color: #c0aca4;
+  font-weight: 600;
+  box-shadow: none;
+}
+/* "Play levels" sits at the far end of the drawings bar. */
+.play-levels { margin-left: auto; }
+
+/* The stage's focus ring convention, for every game control. */
+.game-btn:focus-visible,
+.level-btn:focus-visible,
+.solution-summary:focus-visible {
+  outline: 2px solid #89ddff;
+  outline-offset: 2px;
+}
+
+/* ── Top bar: level picker, name and hint, solution ─────────────────────── */
+
+/* Children may shrink, so a narrow stage (about 448px at a 768px window with
+   the code open) wraps the bar instead of overflowing it. */
+.game-bar { position: relative; gap: 10px 16px; }
+.game-bar .solution-slot { min-width: 0; }
+
+/* "Level" and a numbered button per level; wraps if there are many. */
+.level-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* Cream on #2a2a4a is 8.0:1. */
+.level-btn {
+  position: relative;
+  width: 30px;
+  height: 28px;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out,
+    color 120ms ease-out, box-shadow 120ms ease-out, transform 80ms ease-out;
+}
+.level-btn:hover {
+  background: #3a3a5e;
+  border-color: #7a7ac0;
+  box-shadow: 0 0 8px rgba(138, 138, 202, 0.3);
+}
+.level-btn:active { transform: translateY(1px); box-shadow: none; }
+/* A won level: lime number (10.0:1) and a lime bar along its bottom edge. */
+.level-btn.done { color: #c3e88d; border-color: #5a7a4a; }
+.level-btn.done:hover { border-color: #8aba6a; box-shadow: 0 0 8px rgba(195, 232, 141, 0.3); }
+.level-btn.done::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: #c3e88d;
+}
+/* The level being played: navy on cream, 10.0:1. */
+.level-btn.current,
+.level-btn.current:hover {
+  background: #d4c5a0;
+  border-color: #d4c5a0;
+  color: #1a1a2e;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(212, 197, 160, 0.3);
+}
+.level-btn.current.done::after { background: #3a5a2a; }
+
+/* The level's name and hint, on a line of their own under the buttons.
+   Hint #b8a888 on the bar is 7.1:1. */
+.level-info {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.level-name {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.level-hint { color: #b8a888; font-size: 13px; overflow-wrap: anywhere; }
+
+/* "Solution": closed it is one line in the bar; open, the code drops down
+   over the canvas instead of pushing it. The native marker is replaced by a
+   small chevron that turns to point down when open. Lavender on the bar is
+   5.2:1. */
+.solution-slot { flex: 1 1 100%; }
+.solution-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 2px 2px;
+  cursor: pointer;
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 12px;
+  list-style: none;
+  user-select: none;
+  border-radius: 3px;
+  transition: color 120ms ease-out;
+}
+.solution-summary::-webkit-details-marker { display: none; }
+.solution-summary::marker { content: ""; }
+.solution-summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease-out;
+}
+.solution-summary:hover { color: #e8d8b0; }
+.solution[open] .solution-summary { color: #e8d8b0; }
+.solution[open] .solution-summary::before { transform: rotate(45deg); }
+.solution-code {
+  position: absolute;
+  top: 100%;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  margin-top: 6px;
+  padding: 10px 12px;
+  max-height: 40vh;
+  overflow: auto;
+  background: #0d0d1a;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(138, 138, 202, 0.15);
+  color: #d4c5a0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* ── Bottom bar: Drop, Reset, and the readouts ──────────────────────────── */
+
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+/* The readouts share one face. Coral paths on the bar: 7.1:1; over the limit,
+   #ff9e9e: 8.4:1. Balls in, cream: 11+:1; once enough are in, lime: 12.1:1. */
+.paths-used,
+.balls-progress {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 150ms ease-out;
+}
+.paths-used { color: #f78c6c; }
+.paths-used.over { color: #ff9e9e; font-weight: 700; }
+.balls-progress { color: #e8d8b0; }
+.balls-progress.met { color: #c3e88d; font-weight: 700; }
+.game-note { color: #f2c4b0; font-size: 12px; overflow-wrap: anywhere; }
+
+/* The phase: a small pill tinted by state, with a dot that pulses while the
+   paths draw in or the balls drop. Text on each tint: ready 6.7:1, drawing
+   10.0:1, running 6.7:1, won 10.4:1, lost 8.1:1. */
+.game-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: color 150ms ease-out, background-color 150ms ease-out,
+    border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.game-phase::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.game-phase.phase-ready { color: #a8a8e0; background: #22224a; }
+.game-phase.phase-drawing { color: #89ddff; background: #16263e; }
+.game-phase.phase-running { color: #f78c6c; background: #2e1e2e; }
+.game-phase.phase-won {
+  color: #c3e88d;
+  background: #1e2e22;
+  box-shadow: 0 0 10px rgba(195, 232, 141, 0.35);
+}
+.game-phase.phase-lost { color: #ff9e9e; background: #331a26; }
+.game-phase.phase-drawing::before,
+.game-phase.phase-running::before {
+  animation: game-phase-pulse 1s ease-in-out infinite;
+}
+@keyframes game-phase-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+/* ── Canvas area ────────────────────────────────────────────────────────── */
+
+/* The overlay canvas, exactly over #animation-canvas (both are centred
+   squares of the same size), letting clicks through. */
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* How the drop went, over the top of the canvas: a dark panel with a neon
+   edge. Won text #d8f0b8 on its panel is 12.7:1; lost #f2c4b0, 11.2:1. */
+.game-result {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: calc(100% - 24px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  animation: game-result-in 220ms ease-out;
+}
+.game-result-text { overflow-wrap: anywhere; }
+.game-result.won {
+  background: rgba(22, 40, 22, 0.95);
+  border: 1px solid #6a9a4a;
+  border-left: 3px solid #c3e88d;
+  color: #d8f0b8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(195, 232, 141, 0.3);
+}
+.game-result.lost {
+  background: rgba(42, 16, 26, 0.95);
+  border: 1px solid #9a4a5a;
+  border-left: 3px solid #f78c6c;
+  color: #f2c4b0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 18px rgba(247, 140, 108, 0.25);
+}
+@keyframes game-result-in {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* No motion for players who ask for less: no transitions, no pulsing dot, no
+   banner entrance, no press nudge. State colours still change. */
+@media (prefers-reduced-motion: reduce) {
+  .game-btn,
+  .level-btn,
+  .solution-summary,
+  .solution-summary::before,
+  .paths-used,
+  .balls-progress,
+  .game-phase { transition: none; }
+  .game-btn:active,
+  .level-btn:active { transform: none; }
+  .game-phase.phase-drawing::before,
+  .game-phase.phase-running::before,
+  .game-result { animation: none; }
+}
+
+/* ── Game legend ────────────────────────────────────────────────────────── */
+
+/* A key to the board, under the game controls. Each swatch is drawn in CSS in
+   the colour game_ffi.mjs uses for that thing. */
+.legend {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  list-style: none;
+  color: #b8a888;
+  font-size: 12px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.legend-swatch { flex: none; display: inline-block; }
+.legend-swatch.ball {
+  width: 10px; height: 10px; border-radius: 50%; background: #f78c6c;
+}
+.legend-swatch.goal {
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid #c3e88d;
+}
+.legend-swatch.yours {
+  width: 18px; height: 3px; border-radius: 2px; background: #e8d8b0;
+}
+.legend-swatch.obstacle {
+  width: 18px; height: 4px; border-radius: 2px; background: #8a8aca;
+  box-shadow: 0 0 4px #8a8aca;
+}
+/* The chute is an open funnel: two slanted sides. */
+.legend-swatch.chute {
+  width: 10px; height: 9px;
+  border-left: 2px solid #89ddff; border-right: 2px solid #89ddff;
+  transform: perspective(14px) rotateX(-35deg);
+}
